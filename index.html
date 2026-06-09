@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Service AI Chatbot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="chat-panel" aria-label="Customer service chatbot">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">AI Internship Project</p>
+            <h1>Customer Service Chatbot</h1>
+          </div>
+          <div class="status-pill" aria-label="Bot status">
+            <span></span>
+            Online
+          </div>
+        </header>
+
+        <section class="metrics" aria-label="Conversation metrics">
+          <article>
+            <span id="intentCount">0</span>
+            <p>Intents matched</p>
+          </article>
+          <article>
+            <span id="handoffCount">0</span>
+            <p>Escalations</p>
+          </article>
+          <article>
+            <span id="sentimentLabel">Neutral</span>
+            <p>Customer mood</p>
+          </article>
+        </section>
+
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+        <div class="quick-actions" aria-label="Quick prompts">
+          <button type="button" data-prompt="Where is my order?">Track order</button>
+          <button type="button" data-prompt="I want to return a damaged item">Return item</button>
+          <button type="button" data-prompt="I forgot my password">Reset password</button>
+          <button type="button" data-prompt="I am angry and need a human agent">Talk to agent</button>
+        </div>
+
+        <form id="chatForm" class="composer">
+          <label class="sr-only" for="messageInput">Message</label>
+          <input id="messageInput" type="text" autocomplete="off" placeholder="Ask about orders, returns, refunds, account help..." />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <aside class="insight-panel" aria-label="Project details">
+        <section>
+          <p class="eyebrow">How it works</p>
+          <h2>Rule-based NLP prototype with handoff logic</h2>
+          <p>
+            The chatbot identifies customer intent from keywords, checks sentiment, gives a service response, and
+            escalates complex or frustrated cases to a human support ticket.
+          </p>
+        </section>
+
+        <section>
+          <h3>Supported intents</h3>
+          <ul class="intent-list">
+            <li>Order tracking</li>
+            <li>Returns and refunds</li>
+            <li>Account and password help</li>
+            <li>Payments and billing</li>
+            <li>Shipping information</li>
+            <li>Human-agent escalation</li>
+          </ul>
+        </section>
+
+        <section class="ticket-box">
+          <h3>Latest ticket</h3>
+          <p id="ticketStatus">No escalation yet.</p>
+        </section>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
